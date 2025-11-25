@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro - Tienda de Ropa</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Mantener tu CSS original */
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Montserrat', sans-serif; background-color: #111; color: white; display: flex; flex-direction: column; min-height: 100vh; }
+    header { background-color: #222; padding: 15px 40px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1000; }
+    header img { height: 50px; }
+    header a { color: white; text-decoration: none; margin-left: 20px; transition: 0.3s; }
+    header a:hover { transform: scale(1.1); color: #aaa; }
+    main { flex: 1; display: flex; justify-content: center; align-items: center; padding: 50px 20px; }
+    .form-container { background-color: #1e1e1e; padding: 40px; border-radius: 15px; box-shadow: 0 0 20px rgba(255,255,255,0.1); width: 100%; max-width: 400px; text-align: center; font-family: "DynaPuff", system-ui !important; }
+    .form-container h2 { margin-bottom: 20px; color: #fff; }
+    form { display: flex; flex-direction: column; gap: 15px; }
+    input { padding: 12px; border: none; border-bottom: 2px solid #555; background: transparent; color: white; font-size: 16px; outline: none; transition: border-color 0.3s; }
+    input:focus { border-color: #888; }
+    button { padding: 12px; background-color: #444; color: white; border: none; cursor: pointer; font-size: 16px; border-radius: 8px; transition: 0.3s; }
+    button:hover { background-color: #666; transform: scale(1.05); }
+    footer { background-color: #222; text-align: center; padding: 15px; font-size: 14px; color: #bbb; }
+    .boton-login { background-color: #222; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+    .boton-login:hover { background-color: #444; transform: scale(1.05); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="wasolg blanco.png" alt="Logo de la tienda">
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="sop.html">Sugerencias</a>
+      <a href="login.html" style="text-decoration: underline;">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="form-container">
+      <h2>Registro de Usuario</h2>
+      <form id="form-registro">
+        <input type="text" id="nombre" placeholder="Nombre" required>
+        <input type="text" id="apellido" placeholder="Apellido" required>
+        <input type="email" id="correo" placeholder="Correo electrónico" required>
+        <input type="tel" id="numero" placeholder="Número de teléfono" required>
+        <input type="password" id="password" placeholder="Contraseña" required>
+        <input type="password" id="confirmar" placeholder="Confirmar contraseña" required>
+        <button type="submit">Registrarse</button>
+      </form>
+      <p>¿Ya tienes una cuenta?</p>
+      <button onclick="window.location.href='login.html'" class="boton-login">Inicia sesión</button>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Tienda de Ropa | Todos los derechos reservados
+  </footer>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const supabase = createClient(
+      "https://bmnyimnnpzjegniypkjb.supabase.co",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJtbnlpbW5ucHpqZWduaXlwa2piIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQwMjYzMDksImV4cCI6MjA3OTYwMjMwOX0.Xqg8OH_QKvy6s5In3XEyC_imJsc86bEIBOxsEC7TEnI"
+  );
+
+    const form = document.getElementById("form-registro");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const apellido = document.getElementById("apellido").value.trim();
+      const correo = document.getElementById("correo").value.trim();
+      const numero = document.getElementById("numero").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmar = document.getElementById("confirmar").value;
+
+      // Validaciones
+      if (!nombre || !apellido || !correo || !numero || !password || !confirmar) {
+        alert("Por favor completa todos los campos");
+        return;
+      }
+
+      if (password.length < 6) {
+        alert("La contraseña debe tener al menos 6 caracteres");
+        return;
+      }
+
+      if (password !== confirmar) {
+        alert("Las contraseñas no coinciden");
+        return;
+      }
+
+      // Insertar usuario en Supabase
+      const { data, error } = await supabase
+        .from("usuarios")
+        .insert([{ nombre, apellido, correo, numero, password }]);
+
+      if (error) {
+        alert("Error al registrar: " + error.message);
+      } else {
+        alert("✅ Registro exitoso");
+        window.location.href = "login.html";
+      }
+    });
+    
+  </script>
+
+</body>
+</html>

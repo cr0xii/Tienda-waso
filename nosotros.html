@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+  <title>Nosotros | Mi Tienda</title>
+
+  <!-- Librerías necesarias -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap" rel="stylesheet">
+  <style>
+     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+    body {
+      font-family: montserrat;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+    }
+
+    /* HEADER (idéntico al original) */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      background-color: #222;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header img { height: 50px; }
+    nav { display: flex; gap: 15px; align-items: center; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    nav a:hover { text-decoration: underline; }
+
+    .search-container input {
+      border: none;
+      border-bottom: 2px solid #333;
+      background: transparent;
+      color: white;
+      padding: 5px;
+    }
+
+    /* SLOGAN */
+    .slogan {
+        margin: 0px;
+    background-image: url(https://content.r9cdn.net/rimg/dimg/cc/78/4dd70310-city-18972-169edc202ea.jpg?width=1200&height=630&xhint=2841&yhint=2969&crop=true); 
+    text-align: center;
+      padding: 150px;
+      font-size: 60px;
+      font-family: "DynaPuff", system-ui;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: white;
+      background-size: cover; 
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    /* SECCIONES */
+    .seccion {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      padding: 60px 40px;
+      flex-wrap: wrap;
+    }
+
+    .seccion img {
+      width: 380px;
+      height: auto;
+      border-radius: 15px;
+      object-fit: cover;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .texto {
+      width: 450px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* ZIG ZAG */
+    .reverse {
+      flex-direction: row-reverse;
+    }
+
+    /* MISION Y VISION */
+    .mv-container {
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .mv-box {
+      background: white;
+      padding: 30px;
+      margin: 20px auto;
+      width: 70%;
+      border-radius: 15px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+    }
+
+    /* FOOTER (idéntico al original) */
+    footer {
+      background-color: #222;
+      color: white;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    iframe {
+      border: none;
+      width: 250px;
+      height: 150px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <img src="wasolg blanco.png" alt="Logo de la tienda">
+
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="sop.html">Sugerencias</a>
+    </nav>
+  </header>
+
+  <!-- SLOGAN -->
+  <h1 class="slogan">"Creando estilo, viviendo la calle"</h1>
+
+  <!-- EQUIPO -->
+  <section class="seccion">
+    <img src="https://img.freepik.com/psd-premium/two-women-in-workshop-holding-t-shirt-with-soul-fit-printed-on-it_1049630-525.jpg?semt=ais_hybrid&w=740&q=80" alt="Equipo">
+    <div class="texto">
+      <h2>Quiénes Somos</h2>
+      <p>
+        Somos un equipo joven apasionado por la moda urbana.  
+        Nuestro objetivo es combinar la comodidad, el estilo y la 
+        identidad callejera en productos que definan tu personalidad.
+        Creemos en el diseño auténtico, la calidad y el trabajo en equipo.
+      </p>
+    </div>
+  </section>
+
+  <!-- DISTRIBUIDORES (zig zag) -->
+  <section class="seccion reverse">
+    <img src="https://cdn.correodelsur.com/img/contents/images_640/2017/06/06/nota62434_imagen61663.jpg" alt="Distribuidores">
+    <div class="texto">
+      <h2>Nuestros Distribuidores</h2>
+      <p>
+        Trabajamos con proveedores certificados de tela premium.  
+        Nos aseguramos de usar materiales resistentes, suaves y adecuados 
+        para imprimir diseños que duren y mantengan su color.
+        Solo elegimos distribuidores que cumplan con estándares altos de calidad.
+      </p>
+    </div>
+  </section>
+
+  <!-- MISIÓN Y VISIÓN -->
+  <div class="mv-container">
+    <div class="mv-box">
+      <h2>Misión</h2>
+      <p>
+        Producir ropa urbana accesible, de calidad superior y con identidad,
+        inspirando confianza y estilo único en cada cliente.
+      </p>
+    </div>
+
+    <div class="mv-box">
+      <h2>Visión</h2>
+      <p>
+        Convertirnos en una marca referente de moda urbana en Bolivia y Latinoamérica,
+        expandiendo nuestra línea de productos y promoviendo creatividad e innovación.
+      </p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div>
+        <h3>Contacto</h3>
+        <p>📞 +591 77777777</p>
+        <p>✉ contacto@mitienda.com</p>
+        <p>🌐 @mitienda en redes sociales</p>
+      </div>
+
+      <div>
+        <h3>Dirección</h3>
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3737.140772107841!2d-66.1570!3d-17.3895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93e373fdf2f95eab%3A0x123456789abcdef!2sCochabamba!5e0!3m2!1es!2sbo!4v0000000000">
+        </iframe>
+      </div>
+
+      <div>
+        <h3>Métodos de pago</h3>
+        <p>💳 Visa / Mastercard</p>
+        <p>📱 QR (tigo money, QR simple)</p>
+        <p>💵 Efectivo</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
